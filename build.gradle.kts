@@ -21,9 +21,10 @@ plugins {
 	java
 	`maven-publish`
 	signing
-    eclipse
+	eclipse
 	jacoco
 	id("com.gorylenko.gradle-git-properties") version "2.5.7"
+	id("com.github.node-gradle.node") version "7.1.0"
 //	alias(libs.plugins.adarshr.test.logger)
 }
 
@@ -704,6 +705,52 @@ tasks.named<JavaCompile>("compileTeavmJava") {
 	dependsOn(generateTeavmEmbeddedResources)
 }
 
+// Node.js configuration
+node {
+	version.set("20.18.0")
+	download.set(true)
+}
+
+// Task to minify JavaScript using esbuild (ultra-fast, multi-threaded)
+tasks.register<com.github.gradle.node.npm.task.NpxTask>("minifyJavaScript") {
+	description = "Minifies classes.js using esbuild (fast, multi-threaded)"
+	group = "teavm"
+	
+	dependsOn("generateJavaScript")
+	
+	val inputFile = layout.buildDirectory.file("teavm/js/classes.js").get().asFile
+	val outputFile = layout.buildDirectory.file("teavm/js/classes.min.js").get().asFile
+	
+	inputs.file(inputFile)
+	outputs.file(outputFile)
+	
+	command.set("esbuild")
+	args.set(listOf(
+		inputFile.absolutePath,
+		"--minify",
+		"--target=es2015",
+		"--outfile=${outputFile.absolutePath}",
+		"--log-level=info"
+	))
+	
+	doFirst {
+		println("Minifying JavaScript with esbuild (parallel execution)...")
+		println("Input:  ${inputFile.absolutePath}")
+		println("Output: ${outputFile.absolutePath}")
+	}
+	
+	doLast {
+		val originalSize = inputFile.length() / 1024
+		val minifiedSize = outputFile.length() / 1024
+		val ratio = if (originalSize > 0) (100 - (minifiedSize * 100 / originalSize)) else 0
+		println("")
+		println("esbuild minification complete!")
+		println("  Original:  $originalSize KB")
+		println("  Minified:  $minifiedSize KB")
+		println("  Reduction: $ratio%")
+	}
+}
+
 // Task to compile Java to JavaScript using TeaVM
 tasks.register<JavaExec>("generateJavaScript") {
 	description = "Compiles Java to JavaScript using TeaVM"
@@ -755,7 +802,7 @@ tasks.register("teavm") {
 	description = "Prepares TeaVM JS version with HTML file"
 	group = "teavm"
 	
-	dependsOn("generateJavaScript")
+	dependsOn("minifyJavaScript")
 	finalizedBy("teavmJavadoc")
 	
 	val outputDir = layout.buildDirectory.dir("teavm/js").get().asFile
@@ -822,7 +869,7 @@ tasks.register<Zip>("teavmZip") {
 	
 	// Use lazy evaluation to ensure files are read after teavm task completes
 	from(layout.buildDirectory.dir("teavm/js")) {
-		include("classes.js", "index.html", "viz-global.js")
+		include("classes.min.js", "index.html", "viz-global.js", "c4.js")
 	}
 	
 	destinationDirectory.set(layout.buildDirectory.dir("libs"))
