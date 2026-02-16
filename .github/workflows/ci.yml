@@ -195,11 +195,6 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
 
-      - name: Set up Node.js (for Terser minification)
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
 #      - name: Set version in gradle.properties
 #        if: env.POM_VERSION
 #        env:
@@ -286,11 +281,6 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
-
-      - name: Set up Node.js (for Terser minification)
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
 
       - name: Build Site for GH Page
         run: gradle site

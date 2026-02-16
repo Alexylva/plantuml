@@ -21,9 +21,10 @@ plugins {
 	java
 	`maven-publish`
 	signing
-    eclipse
+	eclipse
 	jacoco
 	id("com.gorylenko.gradle-git-properties") version "2.5.7"
+	id("com.github.node-gradle.node") version "7.1.0"
 //	alias(libs.plugins.adarshr.test.logger)
 }
 
@@ -704,8 +705,14 @@ tasks.named<JavaCompile>("compileTeavmJava") {
 	dependsOn(generateTeavmEmbeddedResources)
 }
 
-// Task to minify JavaScript using Terser (npm package)
-tasks.register<Exec>("minifyJavaScript") {
+// Node.js configuration for Terser minification
+node {
+	version.set("20.18.0")
+	download.set(true)
+}
+
+// Task to minify JavaScript using Terser (via node-gradle plugin)
+tasks.register<com.github.gradle.node.npm.task.NpxTask>("minifyJavaScript") {
 	description = "Minifies classes.js using Terser"
 	group = "teavm"
 	
@@ -717,15 +724,13 @@ tasks.register<Exec>("minifyJavaScript") {
 	inputs.file(inputFile)
 	outputs.file(outputFile)
 	
-	workingDir = layout.buildDirectory.dir("teavm/js").get().asFile
-	
-	commandLine(
-		"npx", "terser",
+	command.set("terser")
+	args.set(listOf(
 		inputFile.absolutePath,
 		"--compress",
 		"--mangle",
 		"--output", outputFile.absolutePath
-	)
+	))
 	
 	doFirst {
 		println("Minifying JavaScript with Terser...")
