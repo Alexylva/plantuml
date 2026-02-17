@@ -727,9 +727,16 @@ tasks.register<com.github.gradle.node.npm.task.NpxTask>("minifyJavaScript") {
 	command.set("esbuild")
 	args.set(listOf(
 		inputFile.absolutePath,
-		"--minify",
-		"--target=es2015",
 		"--outfile=${outputFile.absolutePath}",
+		"--bundle",                   // Analyze dependencies to remove unused code
+		"--minify",                   // Enable all 3 minifications (syntax, whitespace, identifiers)
+		"--tree-shaking=true",        // Aggressively remove unused code
+		"--target=esnext",            // Use most modern JS syntax (shorter output)
+		"--legal-comments=none",      // Remove all comments including licenses
+		"--define:DEBUG=false",       // Replace debug variables with 'false' for tree-shaking
+		"--drop:console",             // Remove console.log/assert calls
+		"--drop:debugger",            // Remove 'debugger' statements
+		"--charset=utf8",             // Compact UTF-8 encoding
 		"--log-level=info"
 	))
 	
