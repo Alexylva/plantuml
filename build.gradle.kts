@@ -711,9 +711,9 @@ node {
 	download.set(true)
 }
 
-// Task to minify JavaScript using Terser (via node-gradle plugin)
+// Task to minify JavaScript using esbuild (ultra-fast, multi-threaded)
 tasks.register<com.github.gradle.node.npm.task.NpxTask>("minifyJavaScript") {
-	description = "Minifies classes.js using Terser"
+	description = "Minifies classes.js using esbuild (fast, multi-threaded)"
 	group = "teavm"
 	
 	dependsOn("generateJavaScript")
@@ -724,16 +724,17 @@ tasks.register<com.github.gradle.node.npm.task.NpxTask>("minifyJavaScript") {
 	inputs.file(inputFile)
 	outputs.file(outputFile)
 	
-	command.set("terser")
+	command.set("esbuild")
 	args.set(listOf(
 		inputFile.absolutePath,
-		"--compress",
-		"--mangle",
-		"--output", outputFile.absolutePath
+		"--minify",
+		"--target=es2015",
+		"--outfile=${outputFile.absolutePath}",
+		"--log-level=info"
 	))
 	
 	doFirst {
-		println("Minifying JavaScript with Terser...")
+		println("Minifying JavaScript with esbuild (parallel execution)...")
 		println("Input:  ${inputFile.absolutePath}")
 		println("Output: ${outputFile.absolutePath}")
 	}
@@ -743,7 +744,7 @@ tasks.register<com.github.gradle.node.npm.task.NpxTask>("minifyJavaScript") {
 		val minifiedSize = outputFile.length() / 1024
 		val ratio = if (originalSize > 0) (100 - (minifiedSize * 100 / originalSize)) else 0
 		println("")
-		println("Minification complete!")
+		println("esbuild minification complete!")
 		println("  Original:  $originalSize KB")
 		println("  Minified:  $minifiedSize KB")
 		println("  Reduction: $ratio%")
