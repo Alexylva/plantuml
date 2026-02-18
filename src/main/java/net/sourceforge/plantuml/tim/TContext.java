@@ -804,8 +804,7 @@ public class TContext {
 				InputFile tmp = this.pathSystem.getInputFile(what);
 				this.pathSystem = this.pathSystem.changeCurrentDirectory(tmp.getParentFolder());
 				reader = PreprocessorUtils.getReaderStdlibInclude(s, stdlibPath);
-				// InputStream is = this.pathSystem.getTeaVMInputStream(what);
-				// reader = ReadLineReader.create(new InputStreamReader(is), what);
+				// reader = this.pathSystem.getTeaVMReadLine(what, s.getLocation());
 				// ::done
 			} else if (what.startsWith("http://") || what.startsWith("https://")) {
 				// ::comment when __TEAVM__

@@ -45,9 +45,11 @@ import net.sourceforge.plantuml.security.SFile;
 import net.sourceforge.plantuml.security.SURL;
 
 //::uncomment when __TEAVM__
-//import java.io.InputStream;
 //import org.teavm.jso.JSObject;
+//import net.sourceforge.plantuml.preproc.ReadLine;
+//import net.sourceforge.plantuml.teavm.browser.ReadLineJsArray;
 //import net.sourceforge.plantuml.teavm.browser.TeaVmScriptLoader;
+//import net.sourceforge.plantuml.utils.LineLocation;
 //::done
 
 // Replacement for FileSystem
@@ -75,16 +77,20 @@ public class PathSystem {
 
 	
 	// ::uncomment when __TEAVM__
-//	public InputStream getTeaVMInputStream(String path) {
-// 		final String full = path.substring(1, path.length() - 1).toLowerCase();
-// 		final String libname = full.substring(0, full.indexOf('/'));
-// 		final String filepath = full.substring(libname.length() + 1);
+//	/**
+//	 * Returns a {@link ReadLine} that reads directly from the JavaScript
+//	 * string array stored in the stdlib, avoiding any intermediate
+//	 * join/bytes/stream conversion.
+//	 */
+//	public ReadLine getTeaVMReadLine(String path, LineLocation parent) {
+//		final String full = path.substring(1, path.length() - 1).toLowerCase();
+//		final String libname = full.substring(0, full.indexOf('/'));
+//		final String filepath = full.substring(libname.length() + 1);
 //		TeaVmScriptLoader.loadOnceSync(libname + ".min.js");
 //		JSObject data = TeaVmScriptLoader.getRaw(libname, filepath);
 //		if (data == null)
 //			return null;
-//		String content = TeaVmScriptLoader.joinLines(data);
-//		return new java.io.ByteArrayInputStream(content.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+//		return new ReadLineJsArray(data, path, parent);
 //	}
 	// ::done
 
