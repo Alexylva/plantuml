@@ -367,4 +367,6 @@ public class PlantUMLBrowser {
 	@JSBody(params = "el", script = "while(el.firstChild)el.removeChild(el.firstChild);")
 	private static native void removeAllChildren(HTMLElement el);
 
+
+
 }
