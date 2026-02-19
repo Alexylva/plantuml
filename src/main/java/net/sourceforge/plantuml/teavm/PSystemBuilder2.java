@@ -143,6 +143,7 @@ public class PSystemBuilder2 {
 				continue;
 			if (f == lastFactory)
 				continue;
+
 			BrowserLog.consoleLog(PSystemBuilder2.class, "trying " + f.getClass());
 
 			final Diagram sys = f.createSystem(null, source, null, preprocessing);
