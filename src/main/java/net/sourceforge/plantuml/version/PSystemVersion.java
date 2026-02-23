@@ -67,7 +67,7 @@ public class PSystemVersion extends PlainStringsDiagram {
 	PSystemVersion(UmlSource source, boolean withImage, List<String> args, PreprocessingArtifact preprocessing) {
 		super(source, preprocessing);
 		this.strings.addAll(args);
-		// ::comment when __CORE__ or __TEAVM__
+		// ::comment when __TEAVM__
 		try {
 			if (withImage) {
 				this.image = getPlantumlImage();
@@ -87,7 +87,7 @@ public class PSystemVersion extends PlainStringsDiagram {
 		this.imagePosition = BACKGROUND_CORNER_BOTTOM_RIGHT;
 	}
 
-	// ::comment when __CORE__ or __TEAVM__
+	// ::comment when __TEAVM__
 	public static PortableImage getPlantumlImage() {
 		return getImage("logo.png");
 	}
@@ -201,7 +201,7 @@ public class PSystemVersion extends PlainStringsDiagram {
 		return new PSystemVersion(source, true, strings.asList(), preprocessing);
 	}
 
-	// :: comment when __CORE__ or __TEAVM__
+	// :: comment when __TEAVM__
 	public static PSystemVersion createStdLib(UmlSource source, PreprocessingArtifact preprocessing) {
 		final List<String> strings = new ArrayList<>();
 		Stdlib.addInfoVersion(strings, true);
@@ -220,7 +220,7 @@ public class PSystemVersion extends PlainStringsDiagram {
 		final List<String> strings = new ArrayList<>();
 		add(strings, "<b>PlantUML version " + Version.versionString() + "</b> (" + Version.compileTimeString() + ")",
 				withTag);
-		// :: comment when __CORE__ or __TEAVM__
+		// :: comment when __TEAVM__
 		add(strings, "(" + License.getCurrent() + " source distribution)", withTag);
 		add(strings, " ", withTag);
 		// ::done
@@ -252,7 +252,7 @@ public class PSystemVersion extends PlainStringsDiagram {
 
 	}
 
-	// ::comment when __CORE__ or __TEAVM__
+	// ::comment when __TEAVM__
 	public static PSystemVersion createTestDot(UmlSource source, PreprocessingArtifact preprocessing)
 			throws IOException {
 		final ReportLog strings = new ReportLog();

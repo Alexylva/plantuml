@@ -78,14 +78,14 @@ import net.sourceforge.plantuml.utils.Log;
 
 public class SecurityUtils {
 
-	// ::uncomment when __CORE__ or __TEAVM__
+	// ::uncomment when __TEAVM__
 //	public static SecurityProfile getSecurityProfile() {
 //		return SecurityProfile.UNSECURE;
 //	}
 	// ::done
 
 	public static boolean ignoreThisLink(String url) {
-		// ::comment when __CORE__ or __TEAVM__
+		// ::comment when __TEAVM__
 		if (allowJavascriptInLink() == false && isJavascriptLink(url))
 			return true;
 		// ::done

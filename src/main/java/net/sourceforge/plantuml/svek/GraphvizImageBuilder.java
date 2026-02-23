@@ -322,7 +322,7 @@ public final class GraphvizImageBuilder {
 		return single;
 	}
 
-	// ::comment when __CORE__ or __TEAVM__
+	// ::comment when __TEAVM__
 	private IEntityImage error(File dotExe) {
 		final List<String> msg = new ArrayList<>();
 		msg.add("Dot Executable: " + dotExe);

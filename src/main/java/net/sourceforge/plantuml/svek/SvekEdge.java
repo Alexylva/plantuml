@@ -227,7 +227,7 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 			FontConfiguration cardinalityFont, Bibliotekon bibliotekon, Pragma pragma,
 			GraphvizVersion graphvizVersion) {
 		super(link, skinParam, bibliotekon);
-		// ::comment when __CORE__ or __TEAVM__
+		// ::comment when __TEAVM__
 		if (graphvizVersion.useShieldForQuantifier() 
 				&& (link.getLinkArg().getQuantifier1() != null || link.getLinkArg().getRole1() != null))
 			link.getEntity1().ensureMargins(Margins.uniform(16));

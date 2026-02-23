@@ -91,7 +91,7 @@ public class BlockUml {
 		this(null, PathSystem.fetch(), convert(strings), Defines.createEmpty(), null, null);
 	}
 
-	// ::comment when __CORE__ or __TEAVM__
+	// ::comment when __TEAVM__
 	public String getEncodedUrl() throws IOException {
 		final Transcoder transcoder = TranscoderUtil.getDefaultTranscoder();
 		final String source = getDiagram().getSource().getPlainString("\n");
@@ -159,7 +159,7 @@ public class BlockUml {
 		}
 	}
 
-	// ::comment when __CORE__ or __TEAVM__
+	// ::comment when __TEAVM__
 	public String getFileOrDirname() {
 		if (GlobalConfig.getInstance().boolValue(GlobalConfigKey.WORD))
 			return null;
@@ -189,7 +189,7 @@ public class BlockUml {
 	// ::done
 
 	public Diagram getDiagram() {
-		// ::revert when __CORE__ or __TEAVM__
+		// ::revert when __TEAVM__
 		if (system == null) {
 			if (preprocessorError)
 				system = new PSystemErrorPreprocessor(data, debug, preprocessingArtifact);
@@ -206,7 +206,7 @@ public class BlockUml {
 		return data;
 	}
 
-	// ::comment when __CORE__ or __TEAVM__
+	// ::comment when __TEAVM__
 	private String internalEtag() {
 		try {
 			final AsciiEncoder coder = new AsciiEncoder();

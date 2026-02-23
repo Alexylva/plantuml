@@ -85,7 +85,7 @@ public class AtomImg extends AbstractAtom implements Atom {
 
 	public static Atom createQrcode(String flash, double scale) {
 		PortableImage im = null;
-		// :: comment when __CORE__ or __TEAVM__
+		// :: comment when __TEAVM__
 		im = FlashCodeFactory.getFlashCodeUtils().exportFlashcode(flash, XColor.BLACK, XColor.WHITE);
 		if (im == null)
 			// ::done

@@ -121,7 +121,7 @@ public class SourceStringReader {
 		return outputImage(os, 0);
 	}
 
-	// ::comment when __CORE__ or __TEAVM__
+	// ::comment when __TEAVM__
 	/**
 	 * @deprecated Use {@link #outputImage(SFile)} instead
 	 */

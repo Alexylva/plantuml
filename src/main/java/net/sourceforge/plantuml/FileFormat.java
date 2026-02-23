@@ -70,7 +70,7 @@ import net.sourceforge.plantuml.text.SvgCharSizeHack;
  */
 public enum FileFormat {
 	// ::remove file when __HAXE__
-	// ::comment when __CORE__ or __TEAVM__
+	// ::comment when __TEAVM__
 	EPS("eps", "application/postscript"), //
 	EPS_TEXT("eps-text", "application/postscript"), //
 	ATXT("txt", "text/plain"), //
@@ -128,7 +128,7 @@ public enum FileFormat {
 	 * @return a string starting by a point.
 	 */
 	public String getFileSuffix() {
-		// ::comment when __CORE__ or __TEAVM__
+		// ::comment when __TEAVM__
 		if (name().startsWith("XMI_CUSTOM"))
 			return ".xmi_custom";
 
@@ -212,7 +212,7 @@ public enum FileFormat {
 		}
 	}
 
-	// ::comment when __CORE__ or __TEAVM__
+	// ::comment when __TEAVM__
 	static private XDimension2D getJavaDimension(UFont font, String text) {
 		if (text.length() == 0)
 			return new XDimension2D(0, 0);

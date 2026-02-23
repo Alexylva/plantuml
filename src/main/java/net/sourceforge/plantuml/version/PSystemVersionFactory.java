@@ -54,7 +54,7 @@ public class PSystemVersionFactory extends PSystemSingleLineFactory {
 			if (line.matches("(?i)^version\\s*$"))
 				return PSystemVersion.createShowVersion(source, preprocessing);
 
-			// ::comment when __CORE__ or __TEAVM__
+			// ::comment when __TEAVM__
 			if (line.matches("(?i)^stdlib\\s*$"))
 				return PSystemVersion.createStdLib(source, preprocessing);
 

@@ -245,7 +245,7 @@ public class SFile implements Comparable<SFile>, InputFile {
 	 * Check SecurityProfile to see if this file can be open.
 	 */
 	public boolean isFileOk() {
-		// ::comment when __CORE__ or __TEAVM__
+		// ::comment when __TEAVM__
 		if (SecurityUtils.getSecurityProfile() == SecurityProfile.SANDBOX)
 			// In SANDBOX, we cannot read any files
 			return false;
@@ -303,7 +303,7 @@ public class SFile implements Comparable<SFile>, InputFile {
 	 * @throws IOException If an I/O error occurs, which is possible because the
 	 *                     check the pathname may require filesystem queries
 	 */
-	// ::comment when __CORE__ or __TEAVM__
+	// ::comment when __TEAVM__
 	private boolean isDenied() throws IOException {
 		final SFile securityPath = SecurityUtils.getSecurityPath();
 		if (securityPath == null)
@@ -341,7 +341,7 @@ public class SFile implements Comparable<SFile>, InputFile {
 		// https://stackoverflow.com/questions/18743790/can-java-load-images-with-transparency
 		if (isFileOk())
 			try {
-				// ::comment when __CORE__ or __TEAVM__
+				// ::comment when __TEAVM__
 				if (internal.getName().endsWith(".webp"))
 					return readWebp();
 				else
@@ -353,7 +353,7 @@ public class SFile implements Comparable<SFile>, InputFile {
 		return null;
 	}
 
-	// ::comment when __CORE__ or __TEAVM__
+	// ::comment when __TEAVM__
 	private PortableImage readWebp() throws IOException {
 		try (InputStream is = openFile()) {
 			final int riff = read32(is);

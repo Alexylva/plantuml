@@ -36,7 +36,7 @@
 package net.sourceforge.plantuml.code;
 
 public class PairInt {
-	// ::remove file when __CORE__ or __TEAVM__
+	// ::remove file when __TEAVM__
 
 	private final int x;
 	private final int y;

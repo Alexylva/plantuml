@@ -80,7 +80,7 @@ public class OptionPrint {
 
 	public static Collection<String> interestingValues() {
 		final List<String> strings = new ArrayList<>();
-		// ::comment when __CORE__ or __TEAVM__
+		// ::comment when __TEAVM__
 		strings.add(" ");
 		strings.add("PLANTUML_LIMIT_SIZE: " + GraphvizUtils.getenvImageLimit());
 		if (SecurityUtils.getSecurityProfile() == SecurityProfile.UNSECURE) {
@@ -100,7 +100,7 @@ public class OptionPrint {
 		return Collections.unmodifiableCollection(strings);
 	}
 
-	// ::comment when __CORE__ or __TEAVM__
+	// ::comment when __TEAVM__
 
 	static public void printCheckGraphviz() {
 		final ReportLog result = new ReportLog();

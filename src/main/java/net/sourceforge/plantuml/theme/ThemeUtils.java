@@ -74,7 +74,7 @@ public class ThemeUtils {
 
 	private static final String THEME_PATH = "themes";
 
-	// ::comment when __CORE__ or __TEAVM__
+	// ::comment when __TEAVM__
 
 	public static Theme loadTheme(PathSystem pathSystem, String name, String from, StringLocated location)
 			throws IOException, EaterException {
