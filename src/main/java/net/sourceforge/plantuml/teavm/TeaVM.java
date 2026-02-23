@@ -38,6 +38,30 @@ import org.teavm.interop.PlatformMarker;
 
 public class TeaVM {
 
+	/**
+	 * Platform marker method used to distinguish TeaVM compilation from standard
+	 * JVM execution.
+	 *
+	 * When compiling to JavaScript, TeaVM resolves this method statically to
+	 * {@code true}. As a result, conditional branches like:
+	 *
+	 * <pre>
+	 * if (TeaVM.isTeaVM()) {
+	 * 	// TeaVM-specific code
+	 * } else {
+	 * 	// JVM-specific code
+	 * }
+	 * </pre>
+	 * 
+	 * are evaluated at compile time, and the unreachable branch is completely
+	 * removed from the generated JavaScript output (dead code elimination).
+	 * 
+	 * When running on the JVM, this method simply returns {@code false} and no code
+	 * elimination occurs: both branches remain present in the bytecode.
+	 * 
+	 * This mechanism is intended purely as a compile-time optimization hint for
+	 * TeaVM, not as a runtime platform check.
+	 */
 	@PlatformMarker
 	public static boolean isTeaVM() {
 		return false;
