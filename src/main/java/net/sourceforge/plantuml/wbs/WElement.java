@@ -142,9 +142,9 @@ final public class WElement {
 	}
 
 	public WElement createElement(HColor backColor, int newLevel, Display newLabel, Stereotype stereotype,
-			Direction direction, IdeaShape shape, StyleBuilder styleBuilder) {
+			Direction direction, IdeaShape shape, StyleBuilder styleBuilder, int forkLevel) {
 		final WElement result = new WElement(backColor, newLevel, newLabel, stereotype, this, shape, styleBuilder);
-		if (direction == Direction.LEFT && newLevel == 1)
+		if (direction == Direction.LEFT && newLevel == forkLevel)
 			this.childrenRight.add(0, result);
 		if (direction == Direction.LEFT)
 			this.childrenLeft.add(result);

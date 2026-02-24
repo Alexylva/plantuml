@@ -63,6 +63,7 @@ import net.sourceforge.plantuml.mindmap.IdeaShape;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 import net.sourceforge.plantuml.regex.Matcher2;
 import net.sourceforge.plantuml.regex.Pattern2;
+import net.sourceforge.plantuml.skin.PragmaKey;
 import net.sourceforge.plantuml.skin.UmlDiagramType;
 import net.sourceforge.plantuml.stereo.Stereotype;
 import net.sourceforge.plantuml.style.NoStyleAvailableException;
@@ -127,7 +128,21 @@ public class WBSDiagram extends UmlDiagram {
 	}
 
 	private Fork getDrawingElement() {
-		return new Fork(getSkinParam(), root);
+		return new Fork(getSkinParam(), root, getHorizontalForkLevel());
+	}
+
+	private int getHorizontalForkLevel() {
+		final String value = getPragma().getValue(PragmaKey.HORIZONTAL_FORK_LEVEL);
+		if (value != null) {
+			try {
+				final int level = Integer.parseInt(value.trim());
+				if (level >= 1)
+					return level;
+			} catch (NumberFormatException e) {
+				// ignore, return default
+			}
+		}
+		return 1;
 	}
 
 	public final static Pattern2 patternStereotype = Pattern2.cmpile("^\\s*(.*?)\\s*(\\<\\<\\s*(.*)\\s*\\>\\>)\\s*$");
@@ -198,10 +213,11 @@ public class WBSDiagram extends UmlDiagram {
 
 	private CommandExecutionResult add(String code, HColor backColor, int level, Display display, Stereotype stereotype,
 			Direction direction, IdeaShape shape) {
+		final int forkLevel = getHorizontalForkLevel();
 		try {
 			if (level == last.getLevel() + 1) {
 				final WElement newIdea = last.createElement(backColor, level, display, stereotype, direction, shape,
-						getSkinParam().getCurrentStyleBuilder());
+						getSkinParam().getCurrentStyleBuilder(), forkLevel);
 				last = newIdea;
 				if (code != null)
 					codes.put(code, newIdea);
@@ -210,7 +226,7 @@ public class WBSDiagram extends UmlDiagram {
 			if (level <= last.getLevel()) {
 				final int diff = last.getLevel() - level + 1;
 				final WElement newIdea = getParentOfLast(diff).createElement(backColor, level, display, stereotype,
-						direction, shape, getSkinParam().getCurrentStyleBuilder());
+						direction, shape, getSkinParam().getCurrentStyleBuilder(), forkLevel);
 				last = newIdea;
 				if (code != null)
 					codes.put(code, newIdea);
