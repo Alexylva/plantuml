@@ -39,8 +39,6 @@ import java.io.File;
 import java.io.OutputStream;
 
 public interface Graphviz {
-	// ::remove folder when __HAXE__
-	// ::remove file when __CORE__
 	public String dotVersion();
 
 	public boolean graphviz244onWindows();

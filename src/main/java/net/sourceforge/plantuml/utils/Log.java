@@ -47,7 +47,7 @@ import net.sourceforge.plantuml.cli.GlobalConfig;
 import net.sourceforge.plantuml.cli.GlobalConfigKey;
 
 public abstract class Log {
-	// ::comment when __HAXE__
+
 	private static final long start = System.currentTimeMillis();
 
 	private static String format(String s) {
@@ -97,13 +97,12 @@ public abstract class Log {
 
 	public static void println(Object s) {
 	}
-	// ::done
 
 	public synchronized static void debug(Supplier<String> msgSupplier) {
 	}
 
 	public synchronized static void info(Supplier<String> msgSupplier) {
-		// ::comment when __CORE__ or __HAXE__ or __TEAVM__
+		// ::comment when __TEAVM__
 		if (GlobalConfig.getInstance().boolValue(GlobalConfigKey.VERBOSE)) {
 			ProgressBar.clear();
 			System.err.println(format(msgSupplier.get()));
@@ -112,7 +111,7 @@ public abstract class Log {
 	}
 
 	public synchronized static void error(String s) {
-		// ::comment when __CORE__ or __HAXE__ or __TEAVM__
+		// ::comment when __TEAVM__
 		ProgressBar.clear();
 		// ::done
 		System.err.println(s);

@@ -59,14 +59,7 @@ import net.sourceforge.plantuml.text.StringLocated;
 import net.sourceforge.plantuml.tim.EaterException;
 import net.sourceforge.plantuml.utils.Log;
 
-// ::uncomment when __CORE__
-//import static com.plantuml.api.cheerpj.StaticMemory.cheerpjPath;
-//import java.io.FileInputStream;
-//import java.io.FileNotFoundException;
-// ::done
-
 public class ThemeUtils {
-	// ::remove folder when __HAXE__
 
 	private static final String THEME_FILE_PREFIX = "puml-theme-";
 

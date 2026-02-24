@@ -51,7 +51,6 @@ import net.sourceforge.plantuml.security.SImageIO;
 import net.sourceforge.plantuml.utils.Log;
 
 public class ClipboardLoop {
-	// ::remove file when __CORE__
 
 	public static void runLoop() {
 		final ClipboardLoop clipboardLoop = new ClipboardLoop();

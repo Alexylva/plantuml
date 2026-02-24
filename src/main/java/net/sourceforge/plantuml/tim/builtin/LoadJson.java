@@ -178,7 +178,6 @@ public class LoadJson extends SimpleReturnFunction {
 			final SURL url = SURL.create(path);
 			if (url != null)
 				byteData = url.getBytes();
-			// ::comment when __CORE__
 		} else {
 			try {
 				final SFile file = FileSystem.getInstance().getFile(path);
@@ -190,7 +189,6 @@ public class LoadJson extends SimpleReturnFunction {
 			} catch (IOException e) {
 				Logme.error(e);
 			}
-			// ::done
 		}
 
 		if (byteData == null || byteData.length == 0)
